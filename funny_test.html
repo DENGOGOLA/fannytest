@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>КТО ТЫ ВООБЩЕ ТАКОЙ?</title>
+<style>
+body{
+    background:#111;
+    color:#eee;
+    font-family:Comic Sans MS, Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+#app{
+    width:500px;
+    max-width:95%;
+    background:#1f1f1f;
+    padding:20px;
+    border-radius:10px;
+}
+button{
+    display:block;
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+h1{font-size:22px}
+.result{font-size:18px}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const app = document.getElementById("app");
+
+let q = 0;
+let score = {
+    brain:0,
+    meme:0,
+    lazy:0,
+    chaos:0
+};
+
+const questions = [
+{
+q:"Ты проснулся утром. Твоя первая мысль?",
+a:[
+ {t:"Где я?",s:"chaos"},
+ {t:"Зачем я?",s:"lazy"},
+ {t:"Опять жить…",s:"meme"},
+ {t:"Интересно, что сегодня узнать?",s:"brain"}
+]
+},
+{
+q:"Тебя зовут гулять. Ты:",
+a:[
+ {t:"Иду, но опоздаю",s:"meme"},
+ {t:"Не иду",s:"lazy"},
+ {t:"Уже там",s:"chaos"},
+ {t:"Сначала подумаю",s:"brain"}
+]
+},
+{
+q:"Если что-то сломалось:",
+a:[
+ {t:"Паникую",s:"chaos"},
+ {t:"Забиваю",s:"lazy"},
+ {t:"Делаю вид что так и было",s:"meme"},
+ {t:"Чиню",s:"brain"}
+]
+},
+{
+q:"Твой уровень IQ:",
+a:[
+ {t:"Очень высокий (я так думаю)",s:"meme"},
+ {t:"Не знаю и не хочу знать",s:"lazy"},
+ {t:"Меняется каждую секунду",s:"chaos"},
+ {t:"Выше среднего",s:"brain"}
+]
+},
+{
+q:"Твой любимый режим:",
+a:[
+ {t:"ХАОС",s:"chaos"},
+ {t:"СОН",s:"lazy"},
+ {t:"МЕМ",s:"meme"},
+ {t:"АНАЛИЗ",s:"brain"}
+]
+},
+{
+q:"Когда тебя спрашивают «ты норм?»",
+a:[
+ {t:"Конечно (нет)",s:"meme"},
+ {t:"Я сплю",s:"lazy"},
+ {t:"А что такое норм?",s:"chaos"},
+ {t:"Да, спасибо",s:"brain"}
+]
+},
+{
+q:"Этот тест:",
+a:[
+ {t:"Гениальный",s:"brain"},
+ {t:"Тупой, но смешной",s:"meme"},
+ {t:"Слишком много букв",s:"lazy"},
+ {t:"Я нажимал рандом",s:"chaos"}
+]
+}
+];
+
+function showQuestion(){
+    const cur = questions[q];
+    app.innerHTML = `<h1>${cur.q}</h1>`;
+    cur.a.forEach(ans=>{
+        const b=document.createElement("button");
+        b.textContent=ans.t;
+        b.onclick=()=>{
+            score[ans.s]++;
+            q++;
+            q<questions.length ? showQuestion() : showResult();
+        };
+        app.appendChild(b);
+    });
+}
+
+function showResult(){
+    let type = Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b);
+    let text="";
+
+    if(type==="brain") text="🧠 ПСЕВДО-ГЕНИЙ\nТы умный, но иногда сам себе мешаешь.";
+    if(type==="meme") text="🤡 АБСОЛЮТНЫЙ МЕМ\nТы ходячий прикол и тебе норм.";
+    if(type==="lazy") text="😴 ЛЕНИВЫЙ ФИЛОСОФ\nТы всё понял, но делать не будешь.";
+    if(type==="chaos") text="😈 ХАОС-ЧЕЛОВЕК\nТы нажимаешь кнопки и смотришь что будет.";
+
+    app.innerHTML = `
+        <div class="result">
+            <h1>РЕЗУЛЬТАТ</h1>
+            <p>${text.replace(/\n/g,"<br>")}</p>
+            <button onclick="restart()">ПРОЙТИ ЕЩЁ РАЗ</button>
+        </div>
+    `;
+}
+
+function restart(){
+    q=0;
+    score={brain:0,meme:0,lazy:0,chaos:0};
+    showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
